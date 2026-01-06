@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Berita;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+
+class BeritaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $beritas = Berita::latest()->paginate(10);
+        return view('admin.berita.index', compact('beritas'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.berita.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'judul' => 'required|string|max:255',
+            'konten' => 'required|string',
+            'kategori' => 'nullable|in:putusan,regulasi,analisis,opini',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'penulis' => 'nullable|string|max:255',
+            'published' => 'nullable|boolean',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['judul']);
+        $validated['penulis'] = $validated['penulis'] ?? auth()->user()->name;
+        $validated['published'] = $request->has('published');
+
+        if ($request->hasFile('gambar')) {
+            $validated['gambar'] = $request->file('gambar')->store('beritas', 'public');
+        }
+
+        Berita::create($validated);
+
+        return redirect()->route('admin.berita.index')
+            ->with('success', 'Berita berhasil dibuat.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Berita $berita)
+    {
+        return view('admin.berita.show', compact('berita'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Berita $berita)
+    {
+        return view('admin.berita.edit', compact('berita'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Berita $berita)
+    {
+        $validated = $request->validate([
+            'judul' => 'required|string|max:255',
+            'konten' => 'required|string',
+            'kategori' => 'nullable|in:putusan,regulasi,analisis,opini',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'penulis' => 'nullable|string|max:255',
+            'published' => 'nullable|boolean',
+        ]);
+
+        if ($request->judul !== $berita->judul) {
+            $validated['slug'] = Str::slug($validated['judul']);
+        }
+
+        $validated['published'] = $request->has('published');
+
+        if ($request->hasFile('gambar')) {
+            if ($berita->gambar) {
+                Storage::disk('public')->delete($berita->gambar);
+            }
+            $validated['gambar'] = $request->file('gambar')->store('beritas', 'public');
+        }
+
+        $berita->update($validated);
+
+        return redirect()->route('admin.berita.index')
+            ->with('success', 'Berita berhasil diperbarui.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Berita $berita)
+    {
+        if ($berita->gambar) {
+            Storage::disk('public')->delete($berita->gambar);
+        }
+        $berita->delete();
+
+        return redirect()->route('admin.berita.index')
+            ->with('success', 'Berita berhasil dihapus.');
+    }
+}
