@@ -272,7 +272,7 @@
 				<!-- Sidebar -->
 				<div class="lg:col-span-1 space-y-6">
 					<!-- CTA Card -->
-					<div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-emerald-600 fade-in sticky top-6">
+					<div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-emerald-600 fade-in">
 						<div class="text-center mb-6">
 							<div class="w-20 h-20 bg-gradient-to-br {{ $bidangPraktik->warna_gradient ?? 'from-emerald-500 to-teal-600' }} rounded-xl flex items-center justify-center text-white text-4xl mx-auto mb-4">
 								{{ $bidangPraktik->icon ?? '⚖️' }}

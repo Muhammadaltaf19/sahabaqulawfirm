@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title><?php echo e($bidangPraktik->nama); ?> - Bidang Praktik - sahabamedsos</title>
+	<title><?php echo e($bidangPraktik->nama); ?> - Bidang Praktik - haloadvokat</title>
 	<meta name="description" content="<?php echo e(Str::limit($bidangPraktik->deskripsi, 160)); ?>" />
 	<script src="https://cdn.tailwindcss.com"></script>
 	<style>
@@ -84,7 +84,7 @@
 				<a href="<?php echo e(route('home')); ?>" class="flex items-center gap-3">
 					<div class="h-10 w-10 rounded-md bg-gradient-to-br from-emerald-600 to-lime-500 flex items-center justify-center text-white font-bold">HL</div>
 					<div>
-						<h1 class="text-lg font-semibold">sahabamedsos</h1>
+						<h1 class="text-lg font-semibold">haloadvokat</h1>
 						<p class="text-xs text-gray-500">Portal Informasi Hukum + Profil Firma</p>
 					</div>
 				</a>
@@ -274,7 +274,7 @@
 				<!-- Sidebar -->
 				<div class="lg:col-span-1 space-y-6">
 					<!-- CTA Card -->
-					<div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-emerald-600 fade-in sticky top-6">
+					<div class="bg-white rounded-xl shadow-lg p-6 border-t-4 border-emerald-600 fade-in">
 						<div class="text-center mb-6">
 							<div class="w-20 h-20 bg-gradient-to-br <?php echo e($bidangPraktik->warna_gradient ?? 'from-emerald-500 to-teal-600'); ?> rounded-xl flex items-center justify-center text-white text-4xl mx-auto mb-4">
 								<?php echo e($bidangPraktik->icon ?? '⚖️'); ?>
@@ -338,7 +338,7 @@
 					<div class="flex items-center gap-3 mb-4">
 						<div class="h-10 w-10 rounded-md bg-gradient-to-br from-emerald-600 to-lime-500 flex items-center justify-center text-white font-bold">HL</div>
 						<div>
-							<h3 class="font-semibold">sahabamedsos</h3>
+							<h3 class="font-semibold">haloadvokat</h3>
 							<p class="text-xs text-gray-400">Portal Hukum Terpercaya</p>
 						</div>
 					</div>
@@ -377,7 +377,7 @@
 				</div>
 			</div>
 			<div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-				<p>&copy; 2024 sahabamedsos. All rights reserved.</p>
+				<p>&copy; 2024 haloadvokat. All rights reserved.</p>
 			</div>
 		</div>
 	</footer>

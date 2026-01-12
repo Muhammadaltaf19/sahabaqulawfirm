@@ -346,7 +346,7 @@
 						 data-experience="<?php echo e($tim->pengalaman ?? ''); ?>"
 						 data-price="<?php echo e($tim->harga_mulai ?? 0); ?>"
 						 data-online="<?php echo e($tim->online ? 'true' : 'false'); ?>">
-						<div class="flex items-start gap-4">
+						<div class="flex items-center gap-4">
 							<div class="relative">
 								<?php if($tim->foto): ?>
 									<img src="<?php echo e(asset('storage/' . $tim->foto)); ?>" alt="<?php echo e($tim->nama); ?>" class="w-20 h-20 rounded-full object-cover">
@@ -393,13 +393,10 @@
 								</div>
 								<?php endif; ?>
 							</div>
-							<div class="flex flex-col gap-3">
+							<div class="flex flex-col gap-3 self-center">
 								<a href="<?php echo e(route('konsultasi.detail', $tim->id)); ?>" class="px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-700 transition-colors text-center">
 										Chat Sekarang
 									</a>
-								<a href="<?php echo e(route('konsultasi.detail', $tim->id)); ?>" class="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-center">
-									Lihat Profil
-								</a>
 							</div>
 						</div>
 					</div>

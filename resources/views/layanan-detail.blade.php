@@ -273,9 +273,9 @@
 						<div class="text-3xl font-bold text-emerald-600 mb-2">Rp {{ number_format($layanan->harga_mulai, 0, ',', '.') }}</div>
 					</div>
 
-					<!-- Description -->
+					<!-- Description (sinkron dengan Deskripsi Layanan utama) -->
 					<p class="text-gray-700 mb-6">
-						Solusi tepat untuk menyelesaikan piutang dengan langkah hukum formal.
+						{{ Str::limit(strip_tags($layanan->deskripsi ?? 'Solusi tepat untuk menyelesaikan piutang dengan langkah hukum formal.'), 160) }}
 					</p>
 
 					<!-- Features List -->

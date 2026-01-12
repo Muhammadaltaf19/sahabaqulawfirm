@@ -355,7 +355,7 @@
 						 data-topik="<?php echo e(strtolower($layanan->kategori)); ?>"
 						 data-price="<?php echo e($layanan->harga_mulai ?? 0); ?>"
 						 data-rating="<?php echo e($layanan->rating ?? 0); ?>">
-						<div class="flex border border-gray-200 rounded-xl">
+						<div class="flex items-center border border-gray-200 rounded-xl">
 							<!-- Image -->
 							<div class="w-64 h-48 bg-gray-200 flex items-center justify-center overflow-hidden flex-shrink-0 relative">
 								<?php if($layanan->gambar): ?>
@@ -375,7 +375,7 @@
 
 							<!-- Content -->
 							<div class="flex-1 p-6">
-								<div class="flex items-start justify-between h-full">
+								<div class="flex items-center justify-between gap-6 h-full">
 									<div class="flex-1">
 										<div class="flex items-center gap-3 mb-3">
 											<span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full"><?php echo e($layanan->kategori); ?></span>
@@ -413,7 +413,7 @@
 										</div>
 									</div>
 
-									<div class="ml-4 flex-shrink-0">
+									<div class="ml-4 flex-shrink-0 self-center">
 										<a href="<?php echo e(route('layanan.detail', $layanan->id)); ?>" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors inline-block whitespace-nowrap">
 												Lihat Layanan
 											</a>
